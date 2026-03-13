@@ -1,0 +1,25 @@
+﻿@page
+@model DonationApp.Pages.EsewaRedirectModel
+
+<html>
+<head>
+    <title>Redirecting to eSewa</title>
+</head>
+<body onload="document.forms[0].submit()">
+    <p>Redirecting to eSewa...</p>
+
+    <form action="https://rc-epay.esewa.com.np/api/epay/main/v2/form" method="POST">
+        <input type="hidden" name="amount" value="@Model.Amount" />
+        <input type="hidden" name="tax_amount" value="@Model.TaxAmount" />
+        <input type="hidden" name="total_amount" value="@Model.TotalAmount" />
+        <input type="hidden" name="transaction_uuid" value="@Model.TransactionUuid" />
+        <input type="hidden" name="product_code" value="@Model.ProductCode" />
+        <input type="hidden" name="product_service_charge" value="@Model.ProductServiceCharge" />
+        <input type="hidden" name="product_delivery_charge" value="@Model.ProductDeliveryCharge" />
+        <input type="hidden" name="success_url" value="@Model.SuccessUrl" />
+        <input type="hidden" name="failure_url" value="@Model.FailureUrl" />
+        <input type="hidden" name="signed_field_names" value="@Model.SignedFieldNames" />
+        <input type="hidden" name="signature" value="@Model.Signature" />
+    </form>
+</body>
+</html>

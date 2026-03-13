@@ -1,0 +1,25 @@
+﻿@page
+@model DonationApp.Pages.DonateModel
+
+<h2>Donate to Organization</h2>
+
+<form method="post">
+    <div>
+        <label>Your Name</label>
+        <input asp-for="DonorName" />
+    </div>
+
+    <div>
+        <label>Organization</label>
+        <input asp-for="Organization" />
+    </div>
+
+    <div>
+        <label>Amount</label>
+        <input asp-for="Amount" type="number" />
+    </div>
+
+    <br />
+
+    <button type="submit">Donate with eSewa</button>
+</form>
